@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Matrices</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Operaciones con Matrices</h1>
+        
+        <div class="config">
+            <div>
+                <h3>Matriz A</h3>
+                <label>Filas: <input type="number" id="rowsA" min="1" value="2"></label>
+                <label>Columnas: <input type="number" id="colsA" min="1" value="2"></label>
+            </div>
+            <div>
+                <h3>Matriz B</h3>
+                <label>Filas: <input type="number" id="rowsB" min="1" value="2"></label>
+                <label>Columnas: <input type="number" id="colsB" min="1" value="2"></label>
+            </div>
+        </div>
+
+        <button onclick="dibujarMatrices()">1. Dibujar Matrices</button>
+
+        <div id="matrices-container" class="hidden">
+            <div class="matrices-wrapper">
+                <div id="matrizA-wrapper">
+                    <h3>Matriz A</h3>
+                    <div id="matrizA"></div>
+                </div>
+                <div id="matrizB-wrapper">
+                    <h3>Matriz B</h3>
+                    <div id="matrizB"></div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <select id="operation">
+                    <option value="suma">Suma</option>
+                    <option value="multiplicacion">Multiplicación</option>
+                </select>
+
+                <button onclick="calcular('local')">Calcular Localmente</button>
+                <button onclick="calcular('node')">Calcular en NodeJS</button>
+                <button onclick="calcular('python')">Calcular en Python</button>
+            </div>
+        </div>
+
+        <div id="error-message" class="error"></div>
+
+        <div id="resultado-container" class="hidden">
+            <h3>Resultado (<span id="modo-resultado"></span>)</h3>
+            <div id="resultado"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
